@@ -2,6 +2,10 @@ const phone = document.getElementById("phone");
 const buttons = document.querySelectorAll(".keypad button");
 const paradiseButton = document.getElementById("paradise");
 
+const originalNumbers = Array.from(buttons, function (button) {
+  return button.textContent;
+});
+
 
 function shuffle() {
   const oldNumbers = Array.from(buttons, function (button) {

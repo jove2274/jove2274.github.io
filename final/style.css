@@ -53,7 +53,12 @@ button:hover {
   grid-column: 2;
 }
 
-button.paradise {
-  background: var(--color-accent);
-  margin-top: 20px;
+#paradise {
+  display: hidden;
+  margin: 30px auto 0;
+  padding: 0 24px;
+}
+#paradise:hover {
+  background: var(--color-primary);
+  box-shadow:0 8px 16px var(--color-accent);
 }
