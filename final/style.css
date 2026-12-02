@@ -49,12 +49,11 @@ button:hover {
   background: var(--color-highlight);
 }
 
-button:focus-visible,
-input:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
 .zero {
   grid-column: 2;
+}
+
+button.paradise {
+  background: var(--color-accent);
+  margin-top: 20px;
 }
