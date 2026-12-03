@@ -1,10 +1,10 @@
 
 :root {
-  --color-primary: #732F98;
-  --color-secondary: #932BDE;
-  --color-accent: #AE2482;
-  --color-neutral: #29053D;
-  --color-highlight: #B314C8;
+  --color-primary: #982f2f;
+  --color-secondary: #de2b2b;
+  --color-accent: #ae8224;
+  --color-neutral: #0c053d;
+  --color-highlight: #c88614;
 }
 
 body {
@@ -17,6 +17,8 @@ body {
 
 h1 {
   color: var(--color-primary);
+  position: relative;
+  text-align: center;
 }
 
 input {
@@ -61,4 +63,52 @@ button:hover {
 #paradise:hover {
   background: var(--color-primary);
   box-shadow:0 8px 16px var(--color-accent);
+}
+
+.header-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-container h1 {
+  margin: 0;
+}
+
+.palm {
+  height: 80px;
+  width: auto;
+}
+
+.flipped {
+  transform: scaleX(-1);
+}
+
+.keypad-area {
+  position: relative;
+  width: fit-content;
+  margin: 20px auto 0;
+}
+
+.keypad-area .keypad {
+  margin-top: 0;
+}
+
+.eyeballs {
+  position: absolute;
+  width: 100px;
+  height: auto;
+}
+
+.eyes-top {
+  top: 0;
+  left: 100%;
+  margin-left: 20px;
+}
+
+.eyes-bottom {
+  bottom: 0;
+  right: 100%;
+  margin-right: 20px;
 }

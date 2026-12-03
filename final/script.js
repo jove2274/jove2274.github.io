@@ -62,6 +62,7 @@ function reset(){
 
 
  //* Timer that activates when the user inputs the first number. I need to figure out how to do this. :( *// 
+// clear the board when timer runs out
 // function timer(){
 //   var countdown= "0:00";
 // }
