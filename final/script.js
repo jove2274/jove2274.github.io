@@ -32,7 +32,6 @@ function shuffle() {
 }
 
 
-
 function displayNumber(event) {
   const number = event.target.textContent;
 
@@ -50,7 +49,21 @@ function displayNumber(event) {
 buttons.forEach(function (button) {
   button.addEventListener("click", displayNumber);
 });
+
+
+function reset(){
+  phone.value = "";
+  buttons.forEach(function (button, index) {
+    button.textContent = originalNumbers[index];
+  });
+  paradiseButton.hidden = true;
+}
+  paradiseButton.addEventListener("click", reset);
+
+
  //* Timer that activates when the user inputs the first number. I need to figure out how to do this. :( *// 
 // function timer(){
 //   var countdown= "0:00";
 // }
+
+//*consider having the buttons randomize in intervals rather than on click? 
