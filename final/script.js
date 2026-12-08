@@ -1,16 +1,11 @@
+//variable time
 const phone = document.getElementById("phone");
 const buttons = document.querySelectorAll(".keypad button");
 const paradiseButton = document.getElementById("paradise");
+const timerDisplay = document.getElementById("timer");
 
-const originalNumbers = Array.from(buttons, function (button) {
-  return button.textContent;
-});
-//countdown shiz 
 let countdown = null;
-
-const originalNumbers = Array.from(buttons, function (button) {
-  return button.textContent;
-});
+let shuffler = null;
 
 //shuffle time
 function shuffle() {
@@ -21,7 +16,7 @@ function shuffle() {
   const numbers = [...oldNumbers];
   let hasUnmoved;
 
-  do{
+  do {
     for (let i = numbers.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
@@ -30,49 +25,68 @@ function shuffle() {
     hasUnmoved = numbers.some(function (number, index) {
       return number === oldNumbers[index];
     });
-  } 
+  }
   while (hasUnmoved);
+
   buttons.forEach(function (button, index) {
     button.textContent = numbers[index];
   });
 }
 
+//timer..time..
+function startTimer() {
+  let secondsLeft = 20;
+  timerDisplay.textContent = secondsLeft;
+  timerDisplay.hidden = false;
+
+  countdown = setInterval(function () {
+    secondsLeft--;
+    timerDisplay.textContent = secondsLeft;
+
+    if (secondsLeft === 0) {
+      reset();
+    }
+  }, 1000);
+}
+
+
+function stopTimer() {
+  clearInterval(countdown);
+  countdown = null;
+  timerDisplay.hidden = true;
+}
+
 //number click, number go in box
 function displayNumber(event) {
   const number = event.target.textContent;
-
-    if (phone.value.length < 10) {
-    phone.value += number;
-    }
-
-    if (phone.value.length === 10) {
-    paradiseButton.hidden = false;
+  if (shuffler === null) {
+    shuffler = setInterval(shuffle, 1000);
   }
 
-  shuffle()
+  if (countdown === null) {
+    startTimer();
+  }
+
+  if (phone.value.length < 10) {
+    phone.value += number;
+  }
+
+  if (phone.value.length === 10) {
+    paradiseButton.hidden = false;
+  }
 }
+
+//reset button yay
+function reset() {
+  stopTimer();
+  phone.value = "";
+  paradiseButton.hidden = true;
+}
+
 //always check display number tings
 buttons.forEach(function (button) {
   button.addEventListener("click", displayNumber);
 });
 
-//reset button yay
-function reset(){
-  phone.value = "";
-  buttons.forEach(function (button, index) {
-    button.textContent = originalNumbers[index];
-  });
-  paradiseButton.hidden = true;
-}
-  paradiseButton.addEventListener("click", reset);
-
-
-const timerDisplay = document.getElementById("timer");
-
- //* Timer that activates when the user inputs the first number. I need to figure out how to do this. :( *// 
-// clear the board when timer runs out
-// function timer(){
-//   var countdown= "0:00";
-// }
-
-//*consider having the buttons randomize in intervals rather than on click? 
+paradiseButton.addEventListener("click", reset);
+//im so tired
