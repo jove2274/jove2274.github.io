@@ -5,8 +5,14 @@ const paradiseButton = document.getElementById("paradise");
 const originalNumbers = Array.from(buttons, function (button) {
   return button.textContent;
 });
+//countdown shiz 
+let countdown = null;
 
+const originalNumbers = Array.from(buttons, function (button) {
+  return button.textContent;
+});
 
+//shuffle time
 function shuffle() {
   const oldNumbers = Array.from(buttons, function (button) {
     return button.textContent;
@@ -31,7 +37,7 @@ function shuffle() {
   });
 }
 
-
+//number click, number go in box
 function displayNumber(event) {
   const number = event.target.textContent;
 
@@ -45,12 +51,12 @@ function displayNumber(event) {
 
   shuffle()
 }
-
+//always check display number tings
 buttons.forEach(function (button) {
   button.addEventListener("click", displayNumber);
 });
 
-
+//reset button yay
 function reset(){
   phone.value = "";
   buttons.forEach(function (button, index) {
@@ -60,6 +66,8 @@ function reset(){
 }
   paradiseButton.addEventListener("click", reset);
 
+
+const timerDisplay = document.getElementById("timer");
 
  //* Timer that activates when the user inputs the first number. I need to figure out how to do this. :( *// 
 // clear the board when timer runs out
